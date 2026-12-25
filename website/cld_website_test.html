@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishaal | 3D Product and Assembly Animation</title>
+<style>
+  /* Change the colours here */
+  :root { --bg:#101114; --card:#1a1c21; --text:#f2f2f0; --muted:#a4a7ae; --accent:#ff8a3d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui, sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; justify-content:space-between; padding:20px 0; }
+  nav a { color:var(--muted); text-decoration:none; margin-left:18px; }
+  header { padding:72px 0 56px; }
+  h1 { font-size:clamp(2rem, 6vw, 3.6rem); line-height:1.1; max-width:16ch; }
+  header p { color:var(--muted); max-width:52ch; margin:18px 0 28px; }
+  h2 { margin:48px 0 20px; }
+  .btn { display:inline-block; background:var(--accent); color:#111; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:600; margin:0 10px 10px 0; }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); }
+  .card { background:var(--card); border-radius:12px; overflow:hidden; }
+  .media { aspect-ratio:16/9; background:#000; display:flex; align-items:center; justify-content:center; color:var(--muted); text-align:center; }
+  .media img, .media video, .media iframe { width:100%; height:100%; object-fit:contain; border:0; }
+  .info { padding:14px 16px; }
+  .info p, .step p { color:var(--muted); }
+  .step { background:var(--card); border-radius:12px; padding:20px; }
+  footer { color:var(--muted); padding:48px 0 24px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><strong>Vishaal</strong><span><a href="#work">Work</a><a href="#contact">Contact</a></span></nav>
+
+  <header>
+    <h1>3D assembly videos for furniture brands</h1>
+    <p>Clear, step-by-step 3D animations that show your customers what is in the box and how it goes together.</p>
+    <a class="btn" href="#work">See my work</a>
+  </header>
+
+  <h2 id="work">Work</h2>
+  <div class="grid" id="gallery"></div>
+
+  <h2>What an assembly video shows</h2>
+  <div class="grid">
+    <div class="step"><h3>1. In the box</h3><p>Every panel and piece of hardware, laid out.</p></div>
+    <div class="step"><h3>2. Step by step</h3><p>Parts join one at a time, in the right order.</p></div>
+    <div class="step"><h3>3. Final product</h3><p>A clean shot of the finished piece.</p></div>
+  </div>
+
+  <h2 id="contact">Contact</h2>
+  <p id="buttons"></p>
+
+  <footer>&copy; Vishaal</footer>
+</div>
+
+<script>
+/* ========= EDIT THIS PART ========= */
+const EMAIL = "";      // example: "you@example.com"
+const WHATSAPP = "";   // country code + number, digits only
+
+/* One line per project.
+   type: "image", "video" or "youtube"
+   file: the exact file name you uploaded, or the YouTube video ID */
+const WORK = [
+  { type:"video", file:"iphone.mp4",    title:"iPhone product film",      note:"Five-shot cinematic product animation" },
+  { type:"video", file:"assembly.mp4",  title:"Furniture assembly video", note:"Parts, steps and final product" },
+  { type:"image", file:"render1.jpg",   title:"Product render",           note:"Still render" }
+];
+/* ========= END OF EDIT PART ========= */
+
+const gallery = document.getElementById("gallery");
+WORK.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const box = document.createElement("div");
+  box.className = "media";
+
+  let el;
+  if (item.type === "youtube") {
+    el = document.createElement("iframe");
+    el.src = "https://www.youtube-nocookie.com/embed/" + item.file;
+    el.allowFullscreen = true;
+  } else {
+    el = document.createElement(item.type === "video" ? "video" : "img");
+    if (item.type === "video") { el.controls = true; el.playsInline = true; el.preload = "metadata"; }
+    else { el.alt = item.title; }
+    el.onerror = () => { box.textContent = "Upload " + item.file; };
+    el.src = item.file;
+  }
+  box.appendChild(el);
+
+  const info = document.createElement("div");
+  info.className = "info";
+  const h = document.createElement("h3"); h.textContent = item.title;
+  const p = document.createElement("p");  p.textContent = item.note;
+  info.append(h, p);
+  card.append(box, info);
+  gallery.appendChild(card);
+});
+
+const buttons = document.getElementById("buttons");
+function addButton(label, link) {
+  const a = document.createElement("a");
+  a.className = "btn"; a.textContent = label; a.href = link;
+  buttons.appendChild(a);
+}
+if (EMAIL) addButton("Email me", "mailto:" + EMAIL);
+if (WHATSAPP) addButton("WhatsApp me", "https://wa.me/" + WHATSAPP);
+if (!EMAIL && !WHATSAPP) buttons.textContent = "Add your email or WhatsApp number in the code.";
+</script>
+</body>
+</html>
